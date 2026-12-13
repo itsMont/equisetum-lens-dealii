@@ -1,0 +1,23 @@
+# Step 1 -- temporal convergence study: implicit Euler, Crank-Nicolson,
+# and Crank-Nicolson with Rannacher start-up, on a very fine Q2 mesh.
+subsection Mesh
+  set dimension = 1
+  set fe degree = 2
+end
+subsection Time
+  set end time        = 0.5
+  set rannacher steps = 2
+end
+subsection Physics
+  set Phi initial = 1.4
+  set Phi surface = 1.1
+end
+subsection Output
+  set mode      = convergence-time
+  set directory = results/step-01
+end
+subsection Convergence
+  set time study level      = 10
+  set time study largest dt = 0.1
+  set time study halvings   = 7
+end

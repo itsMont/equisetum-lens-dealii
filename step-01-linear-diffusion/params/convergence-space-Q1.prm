@@ -1,0 +1,24 @@
+# Step 1 -- spatial convergence study with Q1 elements.
+# Crank-Nicolson + Rannacher with a tiny time step, so that the time error
+# is negligible; errors measured at T = end time against the exact series.
+subsection Mesh
+  set dimension = 1
+  set fe degree = 1
+end
+subsection Time
+  set end time        = 0.5
+  set rannacher steps = 2
+end
+subsection Physics
+  set Phi initial = 1.4
+  set Phi surface = 1.1
+end
+subsection Output
+  set mode      = convergence-space
+  set directory = results/step-01
+end
+subsection Convergence
+  set min level             = 2
+  set max level             = 9
+  set space study time step = 1e-4
+end

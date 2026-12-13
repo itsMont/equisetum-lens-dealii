@@ -1,0 +1,25 @@
+# Step 1 -- single run in 1d (thickness of the outer layer), Crank-Nicolson.
+# Run from the repository root:
+#   ./build/step-01-linear-diffusion/step-01 step-01-linear-diffusion/params/run-1d.prm
+subsection Mesh
+  set dimension        = 1
+  set refinement level = 6      # 64 cells across the thickness
+  set fe degree        = 1
+end
+subsection Time
+  set theta           = 0.5     # Crank-Nicolson
+  set time step       = 1e-3
+  set end time        = 0.5
+  set rannacher steps = 2
+end
+subsection Physics
+  set Phi initial = 1.4         # partially dried gel  (phi* = 1.4 phi_0)
+  set Phi surface = 1.1         # surface value after the humidity jump
+  set D           = 1.0
+end
+subsection Output
+  set mode           = run
+  set directory      = results/step-01
+  set output every   = 5
+  set profile times  = 0.001, 0.01, 0.05, 0.1, 0.2, 0.5
+end

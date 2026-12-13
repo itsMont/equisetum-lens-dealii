@@ -1,0 +1,24 @@
+# Step 1 -- same physics on a 2d slab (only the top face is exposed), for
+# ParaView. The answer must be identical to the 1d run.
+subsection Mesh
+  set dimension        = 2
+  set refinement level = 5      # 32 cells across the thickness
+  set fe degree        = 1
+  set slab width       = 3.0
+end
+subsection Time
+  set theta           = 0.5
+  set time step       = 2e-3
+  set end time        = 0.5
+  set rannacher steps = 2
+end
+subsection Physics
+  set Phi initial = 1.4
+  set Phi surface = 1.1
+  set D           = 1.0
+end
+subsection Output
+  set mode           = run
+  set directory      = results/step-01
+  set output every   = 5
+end
