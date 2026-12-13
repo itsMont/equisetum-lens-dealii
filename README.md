@@ -38,7 +38,7 @@ and [docs/paraview-guide.md](docs/paraview-guide.md) for visualisation.
 ## Build and reproduce
 
 ```bash
-git clone <this repository> && cd equisetum-lens-dealii
+git clone https://github.com/itsMont/equisetum-lens-dealii.git && cd equisetum-lens-dealii
 ./run_all.sh            # build, run step 1, make the figures (a few minutes)
 ```
 
