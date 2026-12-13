@@ -57,6 +57,22 @@ python3 scripts/make_figures.py
 `build/` and `results/` are in `.gitignore`. The figures in `docs/figures/` are
 committed so the READMEs render on GitHub.
 
+## ParaView animation
+
+The folder [`paraview animations/`](paraview%20animations/) holds the 51 frames
+of the 2d slab run (`run-2d.prm`), rendered in ParaView from
+`results/step-01/solution-2d.pvd` and coloured by Φ. Frame *n* is at time
+T = 0.01·*n*, from T = 0 to T = 0.5. The top face is exposed to the new
+humidity (Φ₁ = 1.1, blue), and the change spreads down towards the impermeable
+inner layer (initial state Φ* = 1.4, red):
+
+| T = 0.01 (frame 1) | T = 0.25 (frame 25) | T = 0.5 (frame 50) |
+|---|---|---|
+| ![T = 0.01](paraview%20animations/step-01_Animacion.0001.png) | ![T = 0.25](paraview%20animations/step-01_Animacion.0025.png) | ![T = 0.5](paraview%20animations/step-01_Animacion.0050.png) |
+
+To make the animation again, follow [docs/paraview-guide.md](docs/paraview-guide.md)
+and use *File → Save Animation* with the PNG frame format.
+
 ## Repository layout
 
 ```
@@ -67,6 +83,7 @@ scripts/
   lens_analytic.py        independent reference solution (Fourier series)
   make_figures.py         figures in docs/figures/
 docs/                     overview, ParaView guide, figures
+paraview animations/      PNG frames of the 2d slab run, rendered in ParaView
 results/                  created by the runs (ParaView files, CSV tables); not version-controlled
 run_all.sh                reproduces everything
 ```
