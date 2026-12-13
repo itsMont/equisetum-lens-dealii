@@ -46,7 +46,11 @@ Or by hand (always from the repository root):
 
 ```bash
 mkdir build && cd build && cmake .. && make -j2 && cd ..
-./build/step-01-linear-diffusion/step-01 step-01-linear-diffusion/params/run-1d.prm
+./build/step-01-linear-diffusion/step-01 step-01-linear-diffusion/params/run-1d.prm              # 1d, ParaView output
+./build/step-01-linear-diffusion/step-01 step-01-linear-diffusion/params/run-2d.prm              # 2d slab
+./build/step-01-linear-diffusion/step-01 step-01-linear-diffusion/params/convergence-space-Q1.prm
+./build/step-01-linear-diffusion/step-01 step-01-linear-diffusion/params/convergence-space-Q2.prm
+./build/step-01-linear-diffusion/step-01 step-01-linear-diffusion/params/convergence-time.prm   # ~1.5 min
 python3 scripts/make_figures.py
 ```
 
